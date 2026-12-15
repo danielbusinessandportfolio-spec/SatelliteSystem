@@ -165,7 +165,7 @@ LRESULT CALLBACK WindowProcedure(
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
             32, 382, 230, 44,
             hwnd,
-            reinterpret_cast<HMENU>(kToggleModeButton),
+            reinterpret_cast<HMENU>(static_cast<INT_PTR>(kToggleModeButton)),
             GetModuleHandleW(nullptr),
             nullptr
         );
@@ -229,7 +229,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int showCommand) {
     windowClass.cbSize = sizeof(windowClass);
     windowClass.lpfnWndProc = WindowProcedure;
     windowClass.hInstance = instance;
-    windowClass.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+    windowClass.hCursor = LoadCursorW(nullptr, MAKEINTRESOURCEW(32512));
     windowClass.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1);
     windowClass.lpszClassName = className;
 
