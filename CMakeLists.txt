@@ -24,3 +24,10 @@ add_executable(ground_console
     ground/src/main.cpp
 )
 target_include_directories(ground_console PRIVATE protocol/include)
+
+if(WIN32)
+    add_executable(satellite_dashboard WIN32
+        ground/src/window_main.cpp
+    )
+    target_link_libraries(satellite_dashboard PRIVATE satellite_core)
+endif()
